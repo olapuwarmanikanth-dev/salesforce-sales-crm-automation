@@ -113,7 +113,7 @@ public with sharing class CompanyEnrichmentQueueable implements Queueable, Datab
      * Runs after the job. If the job died with an unhandled exception (for example a limit),
      * leads still Pending are marked Failed so they are not left waiting forever.
      */
-    public class MarkFailedOnCrash implements Finalizer {
+    public with sharing class MarkFailedOnCrash implements Finalizer {
         private final List<Id> leadIds;
 
         public MarkFailedOnCrash(List<Id> leadIds) {
