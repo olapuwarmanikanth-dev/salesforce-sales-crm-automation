@@ -84,4 +84,47 @@ private class CompanyEnrichmentQueueableTest {
         Assert.isNull(CompanyEnrichmentQueueable.domainOf(''));
         Assert.areEqual('Failed', CompanyEnrichmentQueueable.enrich(new Lead(Website = 'javascript:alert(1)')).Enrichment_Status__c);
     }
+
+    private class CrashedJob implements FinalizerContext {
+        private final ParentJobResult result;
+
+        CrashedJob(ParentJobResult result) {
+            this.result = result;
+        }
+
+        public Id getAsyncApexJobId() {
+            return null;
+        }
+
+        public String getRequestId() {
+            return 'test-request';
+        }
+
+        public ParentJobResult getResult() {
+            return result;
+        }
+
+        public Exception getException() {
+            return result == ParentJobResult.UNHANDLED_EXCEPTION ? new LimitsTestException('simulated crash') : null;
+        }
+    }
+
+    private class LimitsTestException extends Exception {
+    }
+
+    @IsTest
+    static void finalizerMarksPendingLeadsFailedOnlyWhenTheJobCrashed() {
+        Lead lead = withWebsite('Fictional Crash Co', 'crash.example.com');
+        insert lead;
+        lead.Enrichment_Status__c = 'Pending';
+        update lead;
+        List<Id> ids = new List<Id>{ lead.Id };
+
+        new CompanyEnrichmentQueueable.MarkFailedOnCrash(ids).execute(new CrashedJob(ParentJobResult.SUCCESS));
+        Assert.areEqual('Pending', [SELECT Enrichment_Status__c FROM Lead WHERE Id = :lead.Id].Enrichment_Status__c);
+
+        new CompanyEnrichmentQueueable.MarkFailedOnCrash(ids)
+            .execute(new CrashedJob(ParentJobResult.UNHANDLED_EXCEPTION));
+        Assert.areEqual('Failed', [SELECT Enrichment_Status__c FROM Lead WHERE Id = :lead.Id].Enrichment_Status__c);
+    }
 }

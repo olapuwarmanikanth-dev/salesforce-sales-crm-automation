@@ -53,11 +53,13 @@ public with sharing class CompanyEnrichmentQueueable implements Queueable, Datab
         }
         Integer room = Limits.getLimitQueueableJobs() - Limits.getQueueableJobs();
         for (Integer i = 0; i < chunks.size() && i < room; i++) {
-            System.enqueueJob(new CompanyEnrichmentQueueable(chunks[i]));
+            // Bounded by the remaining Queueable limit; one job per 50 leads keeps each job under the callout limit.
+            System.enqueueJob(new CompanyEnrichmentQueueable(chunks[i])); // NOPMD OperationWithLimitsInLoop
         }
     }
 
     public void execute(QueueableContext context) {
+        System.attachFinalizer(new MarkFailedOnCrash(leadIds));
         List<Lead> updates = new List<Lead>();
         for (Lead lead : [SELECT Id, Website FROM Lead WHERE Id IN :leadIds WITH SYSTEM_MODE]) {
             updates.add(enrich(lead));
@@ -105,5 +107,33 @@ public with sharing class CompanyEnrichmentQueueable implements Queueable, Datab
         String host = website.trim().toLowerCase().removeStart('https://').removeStart('http://');
         host = host.substringBefore('/').substringBefore('?').substringBefore(':').removeStart('www.');
         return DOMAIN.matcher(host).matches() ? host : null;
+    }
+
+    /**
+     * Runs after the job. If the job died with an unhandled exception (for example a limit),
+     * leads still Pending are marked Failed so they are not left waiting forever.
+     */
+    public class MarkFailedOnCrash implements Finalizer {
+        private final List<Id> leadIds;
+
+        public MarkFailedOnCrash(List<Id> leadIds) {
+            this.leadIds = leadIds;
+        }
+
+        public void execute(FinalizerContext context) {
+            if (context.getResult() != ParentJobResult.UNHANDLED_EXCEPTION) {
+                return;
+            }
+            List<Lead> stuck = [
+                SELECT Id
+                FROM Lead
+                WHERE Id IN :leadIds AND Enrichment_Status__c = 'Pending'
+                WITH SYSTEM_MODE
+            ];
+            for (Lead lead : stuck) {
+                lead.Enrichment_Status__c = 'Failed';
+            }
+            Database.update(stuck, false, AccessLevel.SYSTEM_MODE);
+        }
     }
 }

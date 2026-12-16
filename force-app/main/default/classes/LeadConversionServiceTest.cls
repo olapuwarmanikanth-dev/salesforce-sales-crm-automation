@@ -68,7 +68,7 @@ private class LeadConversionServiceTest {
             Assert.isTrue(e.getMessage().contains('already converted'), e.getMessage());
         }
         List<Id> tooMany = new List<Id>();
-        String prefix = Lead.SObjectType.getDescribe().getKeyPrefix();
+        String prefix = Lead.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix();
         for (Integer i = 0; i <= LeadConversionService.MAX_PER_CALL; i++) {
             tooMany.add(Id.valueOf(prefix + String.valueOf(i).leftPad(12, '0')));
         }

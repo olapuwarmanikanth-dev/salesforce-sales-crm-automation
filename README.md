@@ -16,7 +16,7 @@ It is built from declarative tools (flows, validation rules, custom metadata, pe
 | Apex syntax (18 classes, 1 trigger, 2 scripts) | ✅ parsed with `@apexdevtools/apex-parser`. This is a **syntax** check, not compilation |
 | Metadata structure (5 package directories) | ✅ `sf project convert source` succeeds; all 121 XML files well-formed at API 67.0 |
 | PMD Apex static analysis | runs in CI |
-| **Deploy to an org, Apex compilation, 46 Apex test methods, flow activation, reports, screenshots** | ⛔ **Not yet run.** The only authorised org's login has expired. Until someone deploys with `scripts/deploy.sh`, treat the Apex and flows as unverified |
+| **Deploy to an org, Apex compilation, 47 Apex test methods, flow activation, reports, screenshots** | ⛔ **Not yet run.** The only authorised org's login has expired. Until someone deploys with `scripts/deploy.sh`, treat the Apex and flows as unverified |
 
 ## What's inside
 

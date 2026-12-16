@@ -22,7 +22,7 @@ Status:
 | C1 | Bulk-safe services, no SOQL/DML in loops | All services; PMD `OperationWithLimitsInLoop` | 200-record tests; PMD in CI | BUILT, ORG-UNVERIFIED |
 | C2 | Trigger handler, one trigger per object | `LeadTrigger` → `LeadTriggerHandler extends TriggerHandler` | code | DONE |
 | C3 | Batch Apex + Queueable | `SalesKpiBatch`, `CompanyEnrichmentQueueable` | `SalesKpiBatchTest`, `CompanyEnrichmentQueueableTest` | BUILT, ORG-UNVERIFIED |
-| C4 | Named Credential + mock callout tests | `config/integration`, `callout:Company_Enrichment`, `HttpCalloutMock` | `CompanyEnrichmentQueueableTest` (6) | BUILT, ORG-UNVERIFIED |
+| C4 | Named Credential + mock callout tests | `config/integration`, `callout:Company_Enrichment`, `HttpCalloutMock` | `CompanyEnrichmentQueueableTest` (7) | BUILT, ORG-UNVERIFIED |
 | C5 | Custom metadata / settings for rules | 3 CMDTs + `CRM_Settings__c` | code | DONE |
 | D1 | LWC workspace: search, filters, status, navigation | `salesWorkspace` | Jest (11 tests) | DONE (Jest); in-org rendering ORG-UNVERIFIED |
 | D2 | LDS, loading/empty/error states | `lightning-record-view-form`; spinner, empty state, error alert with retry | Jest | DONE |
@@ -30,7 +30,7 @@ Status:
 | D4 | Permission sets Rep/Manager/Admin, verified access | 3 permission sets | `PermissionSetAccessTest` (5) | BUILT, ORG-UNVERIFIED |
 | D5 | Fictional sample data | `scripts/apex/sample-data.apex` | Apex syntax check | DONE (script); load ORG-UNVERIFIED |
 | E1 | DX structure, manifest, deploy script, org notes | `sfdx-project.json` (5 package dirs), `manifest/package.xml`, `scripts/deploy.sh`, [setup.md](setup.md) | `sf project convert source` in CI | DONE |
-| E2 | Apex tests: positive, negative, bulk, permission | 46 test methods in 9 classes | org run | BUILT, ORG-UNVERIFIED |
+| E2 | Apex tests: positive, negative, bulk, permission | 47 test methods in 9 classes | org run | BUILT, ORG-UNVERIFIED |
 | E3 | Prerequisites, deploy order, post-deploy setup | [setup.md](setup.md) | docs | DONE |
 | S1 | CRUD/FLS + sharing; user mode | `WITH USER_MODE`, `AccessLevel.USER_MODE`, `with sharing` | [security-checklist.md](security-checklist.md) | BUILT, ORG-UNVERIFIED |
 | S2 | No hardcoded Ids/secrets | Named Credential; queues by DeveloperName | gitleaks in CI | DONE |

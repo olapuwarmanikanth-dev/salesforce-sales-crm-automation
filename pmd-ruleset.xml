@@ -8,11 +8,17 @@
         <!-- CRUD/FLS is enforced with WITH USER_MODE / AccessLevel.USER_MODE, which this rule does not recognise. -->
         <exclude name="ApexCRUDViolation" />
     </rule>
-    <rule ref="category/apex/performance.xml" />
+    <rule ref="category/apex/performance.xml">
+        <!-- System.debug is used only for LoggingLevel.WARN in catch paths, where it is the log of record. -->
+        <exclude name="AvoidDebugStatements" />
+    </rule>
     <rule ref="category/apex/errorprone.xml" />
     <rule ref="category/apex/bestpractices.xml">
         <!-- Tests assert with the Assert class; the rule only knows System.assert*. -->
         <exclude name="ApexUnitTestClassShouldHaveAsserts" />
-        <exclude name="DebugsShouldUseLoggingLevel" />
+        <!-- Test method names state the scenario and Assert prints expected vs actual; a message on every assert adds noise. -->
+        <exclude name="ApexAssertionsShouldIncludeMessage" />
+        <!-- runAs is used where access matters (PermissionSetAccessTest, controller tests); requiring it in every class is style. -->
+        <exclude name="ApexUnitTestClassShouldHaveRunAs" />
     </rule>
 </ruleset>
