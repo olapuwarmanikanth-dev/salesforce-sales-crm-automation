@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lost_Requires_Loss_Reason</fullName>
+    <active>true</active>
+    <description>Loss reasons feed the win/loss analysis.</description>
+    <errorConditionFormula>AND(ISPICKVAL(StageName, "Closed Lost"), ISBLANK(TEXT(Loss_Reason__c)))</errorConditionFormula>
+    <errorDisplayField>Loss_Reason__c</errorDisplayField>
+    <errorMessage>Choose a Loss Reason before closing the opportunity as lost.</errorMessage>
+</ValidationRule>

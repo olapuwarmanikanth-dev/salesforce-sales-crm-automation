@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Won_Requires_Positive_Amount</fullName>
+    <active>true</active>
+    <description>A won deal must carry its value, or pipeline and KPI reports are wrong.</description>
+    <errorConditionFormula>AND(IsWon, OR(ISBLANK(Amount), Amount &lt;= 0))</errorConditionFormula>
+    <errorDisplayField>Amount</errorDisplayField>
+    <errorMessage>A Closed Won opportunity needs an Amount greater than zero.</errorMessage>
+</ValidationRule>

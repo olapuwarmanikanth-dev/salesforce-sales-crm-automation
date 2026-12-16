@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Next_Step_Required_After_Qualification</fullName>
+    <active>true</active>
+    <description>Past qualification every open deal needs a concrete next step with a date.</description>
+    <errorConditionFormula>AND(NOT(IsClosed), NOT(ISPICKVAL(StageName, "Prospecting")), NOT(ISPICKVAL(StageName, "Qualification")), OR(ISBLANK(NextStep), ISBLANK(Next_Step_Due__c)))</errorConditionFormula>
+    <errorDisplayField>Next_Step_Due__c</errorDisplayField>
+    <errorMessage>After Qualification, an open opportunity needs a Next Step and a Next Step Due date.</errorMessage>
+</ValidationRule>

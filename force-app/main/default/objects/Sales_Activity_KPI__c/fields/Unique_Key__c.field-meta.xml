@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unique_Key__c</fullName>
+    <description>Rep Id + period (YYYY-MM). Upsert key that makes the batch idempotent.</description>
+    <inlineHelpText>Rep Id + period (YYYY-MM). Upsert key that makes the batch idempotent.</inlineHelpText>
+    <label>Unique Key</label>
+    <length>40</length>
+    <caseSensitive>false</caseSensitive>
+    <externalId>true</externalId>
+    <unique>true</unique>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Items_Done__c</fullName>
+    <description>Number of completed checklist items.</description>
+    <inlineHelpText>Number of completed checklist items.</inlineHelpText>
+    <label>Items Done</label>
+    <summaryFilterItems>
+        <field>Onboarding_Item__c.Done__c</field>
+        <operation>equals</operation>
+        <value>true</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Onboarding_Item__c.Checklist__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <type>Summary</type>
+</CustomField>

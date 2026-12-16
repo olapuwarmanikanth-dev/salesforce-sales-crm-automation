@@ -1,0 +1,24 @@
+{
+  "packageDirectories": [
+    {
+      "path": "config/org-settings"
+    },
+    {
+      "path": "config/sharing"
+    },
+    {
+      "path": "force-app",
+      "default": true
+    },
+    {
+      "path": "config/integration"
+    },
+    {
+      "path": "analytics"
+    }
+  ],
+  "name": "salesforce-sales-crm-automation",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "67.0"
+}

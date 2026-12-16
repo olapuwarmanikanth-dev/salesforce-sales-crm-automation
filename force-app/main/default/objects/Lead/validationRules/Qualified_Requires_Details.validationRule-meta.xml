@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Qualified_Requires_Details</fullName>
+    <active>true</active>
+    <description>A lead is only Qualified when its industry, budget and need are known.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Qualification_Status__c, "Qualified"), OR(ISBLANK(TEXT(Industry)), ISBLANK(TEXT(Budget_Range__c)), ISBLANK(Need__c)))</errorConditionFormula>
+    <errorDisplayField>Qualification_Status__c</errorDisplayField>
+    <errorMessage>To mark a lead Qualified, fill in Industry, Budget Range and Customer Need.</errorMessage>
+</ValidationRule>

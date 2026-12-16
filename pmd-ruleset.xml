@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Sales CRM Apex rules"
+    xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>Security, performance and error-prone Apex rules. CI fails on any violation.</description>
+    <rule ref="category/apex/security.xml">
+        <!-- CRUD/FLS is enforced with WITH USER_MODE / AccessLevel.USER_MODE, which this rule does not recognise. -->
+        <exclude name="ApexCRUDViolation" />
+    </rule>
+    <rule ref="category/apex/performance.xml" />
+    <rule ref="category/apex/errorprone.xml" />
+    <rule ref="category/apex/bestpractices.xml">
+        <!-- Tests assert with the Assert class; the rule only knows System.assert*. -->
+        <exclude name="ApexUnitTestClassShouldHaveAsserts" />
+        <exclude name="DebugsShouldUseLoggingLevel" />
+    </rule>
+</ruleset>

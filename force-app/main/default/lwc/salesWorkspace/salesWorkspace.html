@@ -1,0 +1,243 @@
+<template>
+  <lightning-card title="Sales workspace" icon-name="standard:opportunity">
+    <div class="slds-p-horizontal_medium">
+      <lightning-tabset active-tab-value={activeTab}>
+        <lightning-tab
+          label="Leads"
+          value="leads"
+          onactive={handleTabActive}
+        ></lightning-tab>
+        <lightning-tab
+          label="Opportunities"
+          value="opportunities"
+          onactive={handleTabActive}
+        ></lightning-tab>
+      </lightning-tabset>
+
+      <div
+        class="slds-grid slds-wrap slds-gutters_x-small slds-m-bottom_small"
+        role="search"
+      >
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-5">
+          <lightning-input
+            type="search"
+            label="Search"
+            placeholder={searchPlaceholder}
+            value={searchTerm}
+            onchange={handleSearch}
+          ></lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-5">
+          <template lwc:if={isLeads}>
+            <lightning-combobox
+              label="Qualification status"
+              value={leadStatus}
+              options={statusOptions}
+              onchange={handleStatus}
+            ></lightning-combobox>
+          </template>
+          <template lwc:else>
+            <lightning-combobox
+              label="Stage"
+              value={stage}
+              options={stageOptions}
+              onchange={handleStage}
+            ></lightning-combobox>
+          </template>
+        </div>
+        <div
+          class="slds-col slds-size_1-of-1 slds-medium-size_2-of-5 slds-align-bottom"
+        >
+          <lightning-input
+            type="toggle"
+            label="My records only"
+            checked={mineOnly}
+            onchange={handleMine}
+            message-toggle-active=""
+            message-toggle-inactive=""
+          ></lightning-input>
+          <template lwc:if={isOpportunities}>
+            <lightning-input
+              type="toggle"
+              label="Include closed"
+              checked={includeClosed}
+              onchange={handleIncludeClosed}
+              message-toggle-active=""
+              message-toggle-inactive=""
+            ></lightning-input>
+          </template>
+        </div>
+      </div>
+
+      <template lwc:if={isLoading}>
+        <lightning-spinner
+          alternative-text="Loading records"
+          size="small"
+        ></lightning-spinner>
+      </template>
+
+      <template lwc:if={error}>
+        <div
+          class="slds-notify slds-notify_alert slds-alert_error"
+          role="alert"
+          data-id="error"
+        >
+          <span>{error}</span>
+          <lightning-button
+            variant="base"
+            label="Try again"
+            class="slds-m-left_small"
+            onclick={handleRetry}
+          ></lightning-button>
+        </div>
+      </template>
+
+      <template lwc:if={isEmpty}>
+        <div
+          class="slds-illustration slds-p-around_large slds-text-align_center"
+          data-id="empty"
+        >
+          <p class="slds-text-heading_small">No records match</p>
+          <p class="slds-text-color_weak">Change the search or filters.</p>
+        </div>
+      </template>
+
+      <template lwc:if={hasRecords}>
+        <div class="slds-grid slds-gutters">
+          <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+            <table
+              class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped"
+              aria-label="Search results"
+            >
+              <thead>
+                <tr class="slds-line-height_reset">
+                  <template lwc:if={isLeads}>
+                    <th scope="col">Name</th>
+                    <th scope="col">Company</th>
+                    <th scope="col">Source</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Owner</th>
+                  </template>
+                  <template lwc:else>
+                    <th scope="col">Opportunity</th>
+                    <th scope="col">Account</th>
+                    <th scope="col">Stage</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Close date</th>
+                  </template>
+                  <th scope="col">
+                    <span class="slds-assistive-text">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <template for:each={records} for:item="row">
+                  <tr key={row.id} data-row={row.id}>
+                    <template lwc:if={isLeads}>
+                      <th scope="row">{row.name}</th>
+                      <td>{row.company}</td>
+                      <td>{row.leadSource}</td>
+                      <td>
+                        <span class={row.badgeClass}
+                          >{row.qualificationStatus}</span
+                        >
+                      </td>
+                      <td>{row.ownerName}</td>
+                    </template>
+                    <template lwc:else>
+                      <th scope="row">{row.name}</th>
+                      <td>{row.accountName}</td>
+                      <td>
+                        {row.stageName}
+                        <span class={row.badgeClass} data-id="health"
+                          >{row.badgeText}</span
+                        >
+                      </td>
+                      <td>
+                        <lightning-formatted-number
+                          value={row.amount}
+                          format-style="currency"
+                        ></lightning-formatted-number>
+                      </td>
+                      <td>
+                        <lightning-formatted-date-time
+                          value={row.closeDate}
+                          time-zone="UTC"
+                        ></lightning-formatted-date-time>
+                      </td>
+                    </template>
+                    <td>
+                      <lightning-button-group>
+                        <lightning-button
+                          label="Details"
+                          title={row.detailsLabel}
+                          data-id={row.id}
+                          onclick={handleSelect}
+                        ></lightning-button>
+                        <lightning-button
+                          label="Open"
+                          title={row.viewLabel}
+                          data-id={row.id}
+                          onclick={handleView}
+                        ></lightning-button>
+                        <template lwc:if={row.canConvert}>
+                          <lightning-button
+                            label="Convert"
+                            title={row.convertLabel}
+                            variant="brand"
+                            data-id={row.id}
+                            data-action="convert"
+                            onclick={handleConvert}
+                          ></lightning-button>
+                        </template>
+                      </lightning-button-group>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+            <div class="slds-grid slds-grid_align-spread slds-m-top_small">
+              <lightning-button
+                label="Previous"
+                onclick={handlePrevious}
+                disabled={previousDisabled}
+              ></lightning-button>
+              <span
+                class="slds-text-color_weak"
+                aria-live="polite"
+                data-id="range"
+                >{rangeLabel}</span
+              >
+              <lightning-button
+                label="Next"
+                onclick={handleNext}
+                disabled={nextDisabled}
+              ></lightning-button>
+            </div>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3">
+            <template lwc:if={selectedId}>
+              <lightning-record-view-form
+                record-id={selectedId}
+                object-api-name={selectedObjectApiName}
+                data-id="details"
+              >
+                <template for:each={detailFields} for:item="field">
+                  <lightning-output-field
+                    key={field}
+                    field-name={field}
+                  ></lightning-output-field>
+                </template>
+              </lightning-record-view-form>
+            </template>
+            <template lwc:else>
+              <p class="slds-text-color_weak slds-p-around_small">
+                Choose Details on a row to preview it here.
+              </p>
+            </template>
+          </div>
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>

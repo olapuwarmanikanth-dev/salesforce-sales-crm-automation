@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overdue_Follow_Ups__c</fullName>
+    <description>Open tasks past their due date when the snapshot was taken.</description>
+    <inlineHelpText>Open tasks past their due date when the snapshot was taken.</inlineHelpText>
+    <label>Overdue Follow-ups</label>
+    <precision>9</precision>
+    <scale>0</scale>
+    <required>false</required>
+    <type>Number</type>
+</CustomField>

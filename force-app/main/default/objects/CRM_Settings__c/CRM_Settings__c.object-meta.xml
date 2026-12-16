@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description>Org/profile/user switches for optional integrations. Defaults keep every external callout off.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>CRM Settings</label>
+    <visibility>Protected</visibility>
+</CustomObject>

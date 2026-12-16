@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disqualified_Requires_Reason</fullName>
+    <active>true</active>
+    <description>Disqualification reasons explain lost demand.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Qualification_Status__c, "Disqualified"), ISBLANK(TEXT(Disqualification_Reason__c)))</errorConditionFormula>
+    <errorDisplayField>Disqualification_Reason__c</errorDisplayField>
+    <errorMessage>Choose a Disqualification Reason when disqualifying a lead.</errorMessage>
+</ValidationRule>

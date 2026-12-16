@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Close_Date_Not_In_Past</fullName>
+    <active>true</active>
+    <description>An open deal with a past close date distorts the forecast. Checked only when the date or stage is set, so old records stay editable.</description>
+    <errorConditionFormula>AND(NOT(IsClosed), CloseDate &lt; TODAY(), OR(ISNEW(), ISCHANGED(CloseDate), ISCHANGED(StageName)))</errorConditionFormula>
+    <errorDisplayField>CloseDate</errorDisplayField>
+    <errorMessage>An open opportunity cannot have a close date in the past. Move the close date forward or close the opportunity.</errorMessage>
+</ValidationRule>
