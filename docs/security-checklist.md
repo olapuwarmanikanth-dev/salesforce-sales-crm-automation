@@ -16,3 +16,8 @@ Status key: ✅ done in source and covered by a test or check · ⏳ needs an or
 | 10 | XSS in LWC | Templates bind values only (no `innerHTML`, no `lwc:dom="manual"`) | ✅ ESLint `@lwc/lwc` rules |
 | 11 | Static analysis | PMD security, performance, error-prone and best-practice rules in CI | CI |
 | 12 | Sample data is fictional | `scripts/apex/sample-data.apex` uses invented companies and `example.com` addresses | ✅ |
+
+## Dependency advisories (dev tooling only)
+
+`npm audit` reports moderate advisories in the local lint and test toolchain only: `@babel/core`, `glob` and `minimatch`, pulled in by `@salesforce/sfdx-lwc-jest`, `@lwc/eslint-plugin-lwc` and `@salesforce/eslint-config-lwc`. These packages run on a developer machine or in CI over this repository's own files and are never deployed to the org. npm's only offered fix is a semver-major downgrade of those three packages, which would break the Jest and ESLint setup, so they are tracked here instead of being forced. `npm audit --omit=dev` reports 0 vulnerabilities. Re-check when the Salesforce packages publish updates.
+

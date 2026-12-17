@@ -53,3 +53,56 @@ flowchart LR
 ## Sharing and security model
 
 See [permission-matrix.md](permission-matrix.md) and [security-checklist.md](security-checklist.md).
+
+## Data model (ERD)
+
+Custom objects and the standard objects they connect to. Custom metadata types (`Lead_Routing_Rule__mdt`, `Stage_Follow_Up_Rule__mdt`, `Onboarding_Template_Item__mdt`) and the `CRM_Settings__c` hierarchy setting are configuration, not related records, so they are listed in [data-dictionary.md](data-dictionary.md) instead.
+
+```mermaid
+erDiagram
+    Lead ||--o| Opportunity : "converts to (copies qualification fields)"
+    Account ||--o{ Opportunity : has
+    Opportunity ||--o| Onboarding_Checklist__c : "Closed Won creates"
+    Account ||--o{ Onboarding_Checklist__c : "Account__c"
+    Onboarding_Checklist__c ||--|{ Onboarding_Item__c : "Checklist__c (master-detail)"
+    User ||--o{ Sales_Activity_KPI__c : "Sales_Rep__c"
+
+    Lead {
+        picklist Qualification_Status__c
+        picklist Budget_Range__c
+        longtext Need__c
+        picklist Disqualification_Reason__c
+        text Routing_Rule__c
+        picklist Enrichment_Status__c
+    }
+    Opportunity {
+        picklist Budget_Range__c
+        longtext Customer_Need__c
+        picklist Loss_Reason__c
+        date Next_Step_Due__c
+    }
+    Onboarding_Checklist__c {
+        lookup Opportunity__c FK
+        lookup Account__c FK
+        text Opportunity_Key__c UK
+        picklist Status__c
+        date Due_Date__c
+        rollup Items_Total__c
+        rollup Items_Done__c
+        percent_formula Progress__c
+    }
+    Onboarding_Item__c {
+        masterdetail Checklist__c FK
+        number Sequence__c
+        checkbox Done__c
+        date Due_Date__c
+    }
+    Sales_Activity_KPI__c {
+        lookup Sales_Rep__c FK
+        date Period_Start__c
+        text Unique_Key__c UK
+        number Leads_Converted__c
+        number Opportunities_Won__c
+        currency Won_Amount__c
+    }
+```
