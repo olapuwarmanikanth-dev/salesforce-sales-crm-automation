@@ -26,9 +26,9 @@ Status:
 | C5 | Custom metadata / settings for rules | 3 CMDTs + `CRM_Settings__c` | code | DONE |
 | D1 | LWC workspace: search, filters, status, navigation | `salesWorkspace` | Jest (11 tests) | DONE (Jest, deployed); in-org use PENDING |
 | D2 | LDS, loading/empty/error states | `lightning-record-view-form`; spinner, empty state, error alert with retry | Jest | DONE |
-| D3 | Reports/dashboards: pipeline, conversion, rep activity, overdue | 5 reports + *Sales Overview* dashboard | deployed to org | DONE (deployed); opening with sample data PENDING |
+| D3 | Reports/dashboards: pipeline, conversion, rep activity, overdue | 5 reports + *Sales Overview* dashboard | deployed to org | DONE (org): all 5 run via Reports API with sample data; dashboard not viewed yet |
 | D4 | Permission sets Rep/Manager/Admin, verified access | 3 permission sets | `PermissionSetAccessTest` (5) | DONE (org) |
-| D5 | Fictional sample data | `scripts/apex/sample-data.apex` | Apex syntax check | DONE (script); load PENDING |
+| D5 | Fictional sample data | `scripts/apex/sample-data.apex` | Apex syntax check | DONE (org): loaded 2026-12-18 |
 | E1 | DX structure, manifest, deploy script, org notes | `sfdx-project.json` (5 package dirs), `manifest/package.xml`, `scripts/deploy.sh`, [setup.md](setup.md) | `sf project convert source` in CI | DONE |
 | E2 | Apex tests: positive, negative, bulk, permission | 48 test methods in 9 classes | org run: 48/48 pass, 95% coverage | DONE (org) |
 | E3 | Prerequisites, deploy order, post-deploy setup | [setup.md](setup.md) | docs | DONE |
@@ -38,7 +38,7 @@ Status:
 | Q1 | Flow test plan | [flow-test-plan.md](flow-test-plan.md) | manual | DONE (plan); runs pending |
 | Q2 | LWC Jest | 12 tests | CI | DONE |
 | DoD1 | Clean org receives metadata via documented CLI steps | `scripts/deploy.sh` | `scripts/deploy.sh` steps | DONE (org) |
-| DoD2 | Lead-to-opportunity works with sample data | sample data + flow plan | needs sample data load | PENDING |
-| DoD3 | Reports show correct sample pipeline values | analytics | needs sample data load | PENDING |
+| DoD2 | Lead-to-opportunity works with sample data | sample data + flow plan | lead converted → Closed Won → onboarding checklist (5 items) checked by SOQL | DONE (org) |
+| DoD3 | Reports show correct sample pipeline values | analytics | Pipeline report: 3 open deals, $85,000 = sample values | DONE (org) |
 | P1 | Diagram, governor-limits note, security checklist | [architecture.md](architecture.md), [security-checklist.md](security-checklist.md) | docs | DONE |
 | P2 | Screenshots of the running app | — | needs org UI | PENDING |
