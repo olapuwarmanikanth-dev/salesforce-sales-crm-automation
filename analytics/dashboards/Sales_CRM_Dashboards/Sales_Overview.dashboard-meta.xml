@@ -30,6 +30,7 @@
                 <componentType>Donut</componentType>
                 <displayUnits>Auto</displayUnits>
                 <header>Open leads by qualification</header>
+                <legendPosition>Bottom</legendPosition>
                 <report>Sales_CRM_Reports/Leads_By_Qualification</report>
                 <sortBy>RowLabelAscending</sortBy>
             </dashboardComponent>
@@ -60,6 +61,7 @@
                 <componentType>BarStacked</componentType>
                 <displayUnits>Auto</displayUnits>
                 <header>Lead conversion by source</header>
+                <legendPosition>Bottom</legendPosition>
                 <report>Sales_CRM_Reports/Lead_Conversion</report>
                 <sortBy>RowLabelAscending</sortBy>
             </dashboardComponent>

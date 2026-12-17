@@ -26,7 +26,7 @@ Status:
 | C5 | Custom metadata / settings for rules | 3 CMDTs + `CRM_Settings__c` | code | DONE |
 | D1 | LWC workspace: search, filters, status, navigation | `salesWorkspace` | Jest (11 tests) | DONE (Jest, deployed); in-org use PENDING |
 | D2 | LDS, loading/empty/error states | `lightning-record-view-form`; spinner, empty state, error alert with retry | Jest | DONE |
-| D3 | Reports/dashboards: pipeline, conversion, rep activity, overdue | 5 reports + *Sales Overview* dashboard | deployed to org | DONE (org): all 5 run via Reports API with sample data; dashboard not viewed yet |
+| D3 | Reports/dashboards: pipeline, conversion, rep activity, overdue | 5 reports + *Sales Overview* dashboard | deployed to org | DONE (org): all 5 run via Reports API with sample data; dashboard screenshot |
 | D4 | Permission sets Rep/Manager/Admin, verified access | 3 permission sets | `PermissionSetAccessTest` (5) | DONE (org) |
 | D5 | Fictional sample data | `scripts/apex/sample-data.apex` | Apex syntax check | DONE (org): loaded 2026-12-18 |
 | E1 | DX structure, manifest, deploy script, org notes | `sfdx-project.json` (5 package dirs), `manifest/package.xml`, `scripts/deploy.sh`, [setup.md](setup.md) | `sf project convert source` in CI | DONE |
@@ -41,4 +41,4 @@ Status:
 | DoD2 | Lead-to-opportunity works with sample data | sample data + flow plan | lead converted → Closed Won → onboarding checklist (5 items) checked by SOQL | DONE (org) |
 | DoD3 | Reports show correct sample pipeline values | analytics | Pipeline report: 3 open deals, $85,000 = sample values | DONE (org) |
 | P1 | Diagram, governor-limits note, security checklist | [architecture.md](architecture.md), [security-checklist.md](security-checklist.md) | docs | DONE |
-| P2 | Screenshots of the running app | — | needs org UI | PENDING |
+| P2 | Screenshots of the running app | [docs/screenshots](screenshots) | 6 screenshots from the org | DONE (org) |

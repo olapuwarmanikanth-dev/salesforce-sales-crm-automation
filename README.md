@@ -20,7 +20,16 @@ It is built from declarative tools (flows, validation rules, custom metadata, pe
 | Apex compilation and tests in the org | ✅ **48/48 tests pass**, org-wide coverage **95%** (test run `707fj00001V4wmk`) |
 | Fictional sample data + lead-to-onboarding walkthrough | ✅ loaded; routing to queues, follow-up tasks, conversion (qualification copied), Closed Won → 5-step onboarding checklist, KPI batch, all checked by SOQL |
 | Reports with data | ✅ all 5 run through the Reports API; pipeline $85,000 over 3 open deals matches the sample |
-| Screenshots | ⏳ not taken yet |
+| Screenshots of the running org | ✅ [docs/screenshots](docs/screenshots) (taken with headless Chromium on the fictional data) |
+| Page layouts | ✅ added after the screenshots showed the custom fields and onboarding items were not on any layout |
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Sales workspace](docs/screenshots/01-sales-workspace.png) | ![Sales Overview dashboard](docs/screenshots/02-sales-overview-dashboard.png) |
+| ![Lead qualification fields](docs/screenshots/04-lead-qualification.png) | ![Won deal with onboarding checklist](docs/screenshots/05-won-deal.png) |
+| ![Onboarding checklist items](docs/screenshots/06-onboarding-checklist.png) | ![Open pipeline report](docs/screenshots/03-pipeline-report.png) |
 
 ## What's inside
 
@@ -72,7 +81,6 @@ Prerequisites, deploy order, post-deploy setup (roles, queues, optional enrichme
 
 ## Known limitations
 
-- Reports were checked through the Reports API, not visually; the dashboard has not been viewed in the browser yet.
 - Apex on API 67 runs database operations in user mode, so tests need the *CRM Admin* permission set on the running user. `scripts/deploy.sh` assigns it before running the tests; a production deploy (tests during deploy) would need the tests to `System.runAs` a user that has it.
 - The enrichment provider is a placeholder (`example.invalid`); responses are parsed for a fixed set of fields shown in `CompanyEnrichmentQueueable`.
 - Workspace paging uses `OFFSET`, which Salesforce caps at 2,000 rows; beyond that users must narrow the search.
