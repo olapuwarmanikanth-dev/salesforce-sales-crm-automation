@@ -7,7 +7,6 @@
     <description>Lead-to-onboarding sales CRM (portfolio demo).</description>
     <formFactors>Small</formFactors>
     <formFactors>Large</formFactors>
-    <isNavAutomaticMaximizationEnabled>true</isNavAutomaticMaximizationEnabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
     <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>

@@ -6,9 +6,6 @@
     <columns>
         <field>OWNER</field>
     </columns>
-    <columns>
-        <field>CONVERTED</field>
-    </columns>
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
@@ -22,7 +19,7 @@
     </groupingsDown>
     <name>Lead Conversion by Source</name>
     <reportType>LeadList</reportType>
-    <scope>organization</scope>
+    <scope>org</scope>
     <showDetails>false</showDetails>
     <timeFrameFilter>
         <dateColumn>CREATED_DATE</dateColumn>

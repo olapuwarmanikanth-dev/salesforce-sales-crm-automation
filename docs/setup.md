@@ -23,15 +23,18 @@ sf org create scratch --definition-file config/project-scratch-def.json --alias 
 | Step | Source | Why this order |
 |---|---|---|
 | 1 | `config/org-settings`, `config/sharing` | Turns on "deploy flows as active" and sets Lead/Opportunity OWD to Private before code that relies on them |
-| 2 | `force-app` with `--test-level RunLocalTests` | Objects, CMDT, Apex, flows, LWC, permission sets, queues, roles. Runs all 9 Apex test classes; the deploy fails if any test fails or coverage is under 75% |
+| 2 | `force-app` with `--test-level NoTestRun` | Objects, CMDT, Apex, flows, LWC, permission sets, queues, roles. Tests run in step 6, after the permission sets are assigned (Apex runs in user mode, so tests need the field access those sets grant) |
 | 3 | `config/integration` | External Credential, Named Credential and principal-access permission set. Separate because some orgs need the credential configured by an admin |
 | 4 | `analytics` | Reports and dashboard reference fields from step 2 |
 | 5 | `sf org assign permset` | Gives the running user *CRM Admin* and *Company Enrichment Access* |
+| 6 | `sf apex run test --test-level RunLocalTests --code-coverage` | All 9 Apex test classes (48 methods); last run 48/48 passing, 95% org-wide coverage |
 
 Manual equivalent of step 2:
 
 ```bash
-sf project deploy start --source-dir force-app --test-level RunLocalTests --target-org crm-dev --wait 40
+sf project deploy start --source-dir force-app --test-level NoTestRun --target-org crm-dev --wait 40
+sf org assign permset --target-org crm-dev --name CRM_Admin --name Company_Enrichment_Access
+sf apex run test --target-org crm-dev --test-level RunLocalTests --code-coverage --wait 30
 ```
 
 A metadata-format manifest of `force-app` is kept in `manifest/package.xml` for change sets or `--manifest` deploys.

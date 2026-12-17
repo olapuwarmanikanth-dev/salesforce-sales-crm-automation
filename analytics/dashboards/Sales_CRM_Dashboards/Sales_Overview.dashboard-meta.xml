@@ -16,6 +16,7 @@
                 <displayUnits>Auto</displayUnits>
                 <header>Open pipeline by stage</header>
                 <report>Sales_CRM_Reports/Pipeline_By_Stage</report>
+                <sortBy>RowLabelAscending</sortBy>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
             <rowSpan>8</rowSpan>
@@ -30,6 +31,7 @@
                 <displayUnits>Auto</displayUnits>
                 <header>Open leads by qualification</header>
                 <report>Sales_CRM_Reports/Leads_By_Qualification</report>
+                <sortBy>RowLabelAscending</sortBy>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
             <rowSpan>8</rowSpan>
@@ -39,8 +41,11 @@
             <columnIndex>0</columnIndex>
             <dashboardComponent>
                 <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
-                <componentType>FlexTable</componentType>
+                <componentType>Table</componentType>
                 <header>Rep activity (last 90 days)</header>
+                <indicatorHighColor>#FFFFFF</indicatorHighColor>
+                <indicatorLowColor>#FFFFFF</indicatorLowColor>
+                <indicatorMiddleColor>#FFFFFF</indicatorMiddleColor>
                 <report>Sales_CRM_Reports/Rep_Activity_KPIs</report>
             </dashboardComponent>
             <rowIndex>8</rowIndex>
@@ -56,6 +61,7 @@
                 <displayUnits>Auto</displayUnits>
                 <header>Lead conversion by source</header>
                 <report>Sales_CRM_Reports/Lead_Conversion</report>
+                <sortBy>RowLabelAscending</sortBy>
             </dashboardComponent>
             <rowIndex>16</rowIndex>
             <rowSpan>8</rowSpan>
@@ -70,6 +76,7 @@
                 <displayUnits>Auto</displayUnits>
                 <header>Overdue follow-ups by rep</header>
                 <report>Sales_CRM_Reports/Overdue_Follow_Ups</report>
+                <sortBy>RowLabelAscending</sortBy>
             </dashboardComponent>
             <rowIndex>16</rowIndex>
             <rowSpan>8</rowSpan>

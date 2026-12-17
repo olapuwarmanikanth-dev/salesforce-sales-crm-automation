@@ -30,7 +30,7 @@
     </groupingsDown>
     <name>Open Leads by Qualification</name>
     <reportType>LeadList</reportType>
-    <scope>organization</scope>
+    <scope>org</scope>
     <showDetails>true</showDetails>
     <timeFrameFilter>
         <dateColumn>CREATED_DATE</dateColumn>

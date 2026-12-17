@@ -51,14 +51,14 @@ private class OnboardingServiceTest {
         insert won; // flow runs with the override too (same transaction)
 
         Onboarding_Checklist__c checklist = [
-            SELECT Due_Date__c, (SELECT Name, Due_Date__c FROM Items ORDER BY Sequence__c)
+            SELECT Due_Date__c, (SELECT Name, Due_Date__c FROM Items__r ORDER BY Sequence__c)
             FROM Onboarding_Checklist__c
             WHERE Opportunity__c = :won.Id
         ];
         Assert.areEqual(Date.today().addDays(10), checklist.Due_Date__c);
-        Assert.areEqual(2, checklist.Items.size());
-        Assert.areEqual('Kickoff', checklist.Items[0].Name);
-        Assert.areEqual(Date.today().addDays(2), checklist.Items[0].Due_Date__c);
+        Assert.areEqual(2, checklist.Items__r.size());
+        Assert.areEqual('Kickoff', checklist.Items__r[0].Name);
+        Assert.areEqual(Date.today().addDays(2), checklist.Items__r[0].Due_Date__c);
     }
 
     @IsTest

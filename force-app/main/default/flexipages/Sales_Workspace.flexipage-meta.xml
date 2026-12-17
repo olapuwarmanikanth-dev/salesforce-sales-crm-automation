@@ -7,7 +7,6 @@
                 <identifier>c_salesWorkspace</identifier>
             </componentInstance>
         </itemInstances>
-        <mode>Replace</mode>
         <name>main</name>
         <type>Region</type>
     </flexiPageRegions>

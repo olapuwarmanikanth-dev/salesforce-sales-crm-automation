@@ -16,7 +16,9 @@ It is built from declarative tools (flows, validation rules, custom metadata, pe
 | Apex syntax (18 classes, 1 trigger, 2 scripts) | ✅ parsed with `@apexdevtools/apex-parser`. This is a **syntax** check, not compilation |
 | Metadata structure (5 package directories) | ✅ `sf project convert source` succeeds; all 121 XML files well-formed at API 67.0 |
 | PMD Apex static analysis | runs in CI |
-| **Deploy to an org, Apex compilation, 47 Apex test methods, flow activation, reports, screenshots** | ⛔ **Not yet run.** The only authorised org's login has expired. Until someone deploys with `scripts/deploy.sh`, treat the Apex and flows as unverified |
+| Deploy to a Developer Edition org (2026-12-17) | ✅ all 5 package directories deployed: 107 app components, integration metadata, 5 reports + dashboard; flows active |
+| Apex compilation and tests in the org | ✅ **48/48 tests pass**, org-wide coverage **95%** (test run `707fj00001V4wmk`) |
+| Sample data load, reports opened with data, screenshots | ⏳ not run yet |
 
 ## What's inside
 
@@ -68,8 +70,8 @@ Prerequisites, deploy order, post-deploy setup (roles, queues, optional enrichme
 
 ## Known limitations
 
-- Nothing has been deployed or run in an org yet (see *Verification status*).
-- Report and dashboard XML follows the Metadata API format but has not been opened in an org; a column name may need adjusting on first deploy.
+- Reports and the dashboard deploy, but have not yet been opened with sample data in the org.
+- Apex on API 67 runs database operations in user mode, so tests need the *CRM Admin* permission set on the running user. `scripts/deploy.sh` assigns it before running the tests; a production deploy (tests during deploy) would need the tests to `System.runAs` a user that has it.
 - The enrichment provider is a placeholder (`example.invalid`); responses are parsed for a fixed set of fields shown in `CompanyEnrichmentQueueable`.
 - Workspace paging uses `OFFSET`, which Salesforce caps at 2,000 rows; beyond that users must narrow the search.
 
