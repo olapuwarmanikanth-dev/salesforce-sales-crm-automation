@@ -1,0 +1,10 @@
+{
+  "project_id": "salesforce-sales-crm-automation",
+  "name": "Salesforce Sales CRM Automation",
+  "creator": "Manikanth Olapuwar",
+  "official_repository": "https://github.com/olapuwarmanikanth-dev/salesforce-sales-crm-automation",
+  "version": "1.0.0",
+  "first_published": "2026-12-17",
+  "first_commit": "6e63ee9a98dd7dd4bac9470e74f4dd586b326c2a",
+  "license": "MIT"
+}

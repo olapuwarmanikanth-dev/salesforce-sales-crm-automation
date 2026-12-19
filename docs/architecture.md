@@ -106,3 +106,7 @@ erDiagram
         currency Won_Amount__c
     }
 ```
+
+---
+
+Created and maintained by Manikanth Olapuwar. Official repository: https://github.com/olapuwarmanikanth-dev/salesforce-sales-crm-automation. See [NOTICE](../NOTICE).

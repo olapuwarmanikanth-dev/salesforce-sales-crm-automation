@@ -2,6 +2,7 @@
   "name": "salesforce-sales-crm-automation",
   "private": true,
   "version": "1.0.0",
+  "author": "Manikanth Olapuwar",
   "description": "Salesforce DX sales CRM: lead routing, conversion, flows, onboarding, KPIs and an LWC workspace",
   "scripts": {
     "lint": "eslint \"force-app/**/lwc/**/*.js\" \"force-app/test/**/*.js\"",

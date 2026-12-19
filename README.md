@@ -14,7 +14,7 @@ It is built from declarative tools (flows, validation rules, custom metadata, pe
 |---|---|
 | LWC Jest (12 tests), ESLint, Prettier | ✅ pass locally and in CI |
 | Apex syntax (18 classes, 1 trigger, 2 scripts) | ✅ parsed with `@apexdevtools/apex-parser`. This is a **syntax** check, not compilation |
-| Metadata structure (5 package directories) | ✅ `sf project convert source` succeeds; all 121 XML files well-formed at API 67.0 |
+| Metadata structure (5 package directories) | ✅ `sf project convert source` succeeds; all 126 metadata XML files in the 5 package directories are well-formed at API 67.0 (`npm run check:xml`) |
 | PMD Apex static analysis | runs in CI |
 | Deploy to a Developer Edition org (2026-12-17) | ✅ all 5 package directories deployed: 107 app components, integration metadata, 5 reports + dashboard; flows active |
 | Apex compilation and tests in the org | ✅ **48/48 tests pass**, org-wide coverage **95%** (test run `707fj00001V4wmk`) |
@@ -84,6 +84,18 @@ Prerequisites, deploy order, post-deploy setup (roles, queues, optional enrichme
 - Apex on API 67 runs database operations in user mode, so tests need the *CRM Admin* permission set on the running user. `scripts/deploy.sh` assigns it before running the tests; a production deploy (tests during deploy) would need the tests to `System.runAs` a user that has it.
 - The enrichment provider is a placeholder (`example.invalid`); responses are parsed for a fixed set of fields shown in `CompanyEnrichmentQueueable`.
 - Workspace paging uses `OFFSET`, which Salesforce caps at 2,000 rows; beyond that users must narrow the search.
+
+## Troubleshooting
+
+- `npm run verify` needs Node 22 and `npm ci` first; it does not need a Salesforce org.
+- `scripts/deploy.sh` fails before deploying: log in first (`sf org login web --alias crm-dev`) with the Salesforce CLI, using a Developer Edition org or Trailhead Playground.
+- Deploy order, post-deploy setup and retrieve commands: [docs/setup.md](docs/setup.md).
+
+## Creator
+
+Created and maintained by **Manikanth Olapuwar**: [LinkedIn](https://www.linkedin.com/in/manikanth-olapuwar-6aa813324)
+
+Official repository: https://github.com/olapuwarmanikanth-dev/salesforce-sales-crm-automation. © 2026 Manikanth Olapuwar. See the [license](LICENSE) for permitted use and redistribution, and [NOTICE](NOTICE) and [PROVENANCE.md](PROVENANCE.md) for attribution and how to check a copy's origin.
 
 ## Licence
 
